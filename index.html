@@ -248,6 +248,52 @@
         }
         .form-control:focus { border-color: var(--gold); background: rgba(255,255,255,0.95); }
 
+        /* --- Closing Card (replaces RSVP) --- */
+        .closing-card { padding: 50px 25px 45px; }
+        .monogram { position: relative; width: 120px; height: 120px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; }
+        .ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spinSlow 30s linear infinite; }
+        .mono-text { font-size: 2.6rem; color: var(--gold); line-height: 1; }
+        .mono-text i { font-style: normal; font-size: 1.3rem; margin: 0 3px; color: var(--gold-light); font-family: 'Playfair Display', serif; }
+        @keyframes spinSlow { to { transform: rotate(360deg); } }
+        .closing-title { font-size: 3.2rem; color: var(--gold); line-height: 1.1; margin-bottom: 4px; }
+        .closing-date { font-size: 1.3rem; letter-spacing: 6px; color: var(--text-dark); }
+        .closing-note { font-size: 0.95rem; font-style: italic; color: var(--text-dark); }
+        .hosts { margin: 26px 0 22px; display: flex; flex-direction: column; gap: 4px; }
+        .hosts span { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+        .hosts strong { font-size: 1.35rem; font-weight: 500; color: var(--text-dark); }
+        .hosts small { font-size: 0.75rem; color: var(--text-light); letter-spacing: 1px; }
+        .btn-gold { background: var(--gold); color: #fff; border: none; width: 100%; max-width: 290px; padding: 16px 20px; }
+        .hearts { margin-top: 24px; display: flex; justify-content: center; gap: 10px; color: var(--gold-light); }
+        .hearts i { font-style: normal; font-size: 0.9rem; animation: heartBeat 1.8s ease-in-out infinite; }
+        .hearts i:nth-child(2) { animation-delay: .3s; font-size: 1.15rem; color: var(--gold); }
+        .hearts i:nth-child(3) { animation-delay: .6s; }
+        @keyframes heartBeat { 0%,100% { transform: scale(1); opacity: .6; } 50% { transform: scale(1.35); opacity: 1; } }
+
+        /* --- Scroll Hint --- */
+        #scroll-hint {
+            position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+            z-index: 900; display: flex; flex-direction: column; align-items: center; gap: 6px;
+            padding: 10px 22px 8px; border-radius: 30px;
+            background: rgba(255,255,255,0.8); border: 1px solid var(--gold);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 10px 25px rgba(179,139,57,0.3);
+            opacity: 0; pointer-events: none; transition: opacity .6s ease, transform .6s ease;
+            font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-dark); font-weight: 600;
+        }
+        #scroll-hint.show { opacity: 1; transform: translateX(-50%) translateY(0); animation: hintFloat 1.6s ease-in-out infinite; pointer-events: auto; cursor: pointer; }
+        #scroll-hint .chev { width: 12px; height: 12px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(45deg); animation: chevDrop 1.6s ease-in-out infinite; margin-bottom: 2px; }
+        @keyframes hintFloat { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-6px); } }
+        @keyframes chevDrop { 0% { opacity: 0; transform: rotate(45deg) translate(-4px,-4px); } 50% { opacity: 1; } 100% { opacity: 0; transform: rotate(45deg) translate(4px,4px); } }
+
+        /* --- Extra scroll cues --- */
+        .swipe-cue { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+        .swipe-arrows { display: flex; flex-direction: column; align-items: center; }
+        .swipe-arrows i { width: 14px; height: 14px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(45deg); margin-top: -7px; opacity: 0; animation: arrowFlow 1.5s infinite; }
+        .swipe-arrows i:nth-child(2) { animation-delay: .2s; }
+        .swipe-arrows i:nth-child(3) { animation-delay: .4s; }
+        @keyframes arrowFlow { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: 0; transform: rotate(45deg) translate(5px,5px); } }
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1001; background: linear-gradient(90deg, var(--gold-light), var(--gold)); box-shadow: 0 0 8px rgba(179,139,57,.6); transition: width .15s linear; }
+
         /* --- Staggered Scroll Animations --- */
         .animate-on-scroll { opacity: 0; transform: translateY(50px) scale(0.97); transition: opacity 1s cubic-bezier(0.25, 1, 0.3, 1), transform 1s cubic-bezier(0.25, 1, 0.3, 1); }
         .animate-on-scroll.visible { opacity: 1; transform: translateY(0) scale(1); }
@@ -306,6 +352,7 @@
                 <h1 class="names-hero script">Stuti Singh <br><span>&</span> Prateek Singh</h1>
                 <div class="divider"></div>
                 <p class="date-hero serif">Saturday, 12 December 2026<br><span style="font-family:'Montserrat', sans-serif; font-size: 0.8rem; font-weight:400; color: var(--text-light);">7:00 PM ONWARDS</span></p>
+                <div class="swipe-cue"><span>Swipe up &mdash; aur bhi bahut kuch hai</span><div class="swipe-arrows"><i></i><i></i><i></i></div></div>
             </div>
 
             <!-- Meet the Couple -->
@@ -392,35 +439,39 @@
                 </p>
             </div>
 
-            <!-- Interactive RSVP Form & Contact -->
-            <div class="glass-card animate-on-scroll">
-                <h2 class="section-title"><span class="script">Join The</span> Celebration</h2>
-                <p class="t-desc" style="margin-bottom: 20px;">
-                    <strong style="color: var(--text-dark); font-weight: 500;">RSVP: Swadesh Singh</strong><br>
-                    <a href="tel:+917007552862" style="color: var(--gold); text-decoration: none; font-weight: 600; letter-spacing: 1px;">&#128222; 7007552862</a>
-                </p>
-                <form onsubmit="event.preventDefault(); alert('Thank you! We look forward to celebrating Stuti & Prateek\'s engagement with you.');">
-                    <div class="form-group">
-                        <input type="text" class="form-control" placeholder="Enter your full name" required>
-                    </div>
-                    <div class="form-group">
-                        <select class="form-control" required>
-                            <option value="" disabled selected>Will you be joining us?</option>
-                            <option value="yes">Yes, I'll be there to bless the couple!</option>
-                            <option value="no">Sending warm wishes from afar.</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <input type="number" class="form-control" placeholder="Number of guests" min="1" max="10" required>
-                    </div>
-                    <button type="submit" class="btn" style="width: 100%; background: var(--gold); color: #fff; margin-top: 5px; border:none;">Confirm Attendance</button>
-                </form>
+            <!-- Closing Blessings Card (replaces RSVP) -->
+            <div class="glass-card animate-on-scroll closing-card">
+                <div class="monogram">
+                    <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="url(#gg)" stroke-width="1.2" stroke-dasharray="4 6"/>
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="url(#gg)" stroke-width="1.5"/>
+                        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfc285"/><stop offset="1" stop-color="#b38b39"/></linearGradient></defs>
+                    </svg>
+                    <span class="mono-text script">S<i>&amp;</i>P</span>
+                </div>
+                <p class="t-date" style="margin-bottom:6px;">With Love &amp; Gratitude</p>
+                <h2 class="closing-title script">Save The Date</h2>
+                <p class="closing-date serif">12 &bull; 12 &bull; 2026</p>
+                <div class="divider"></div>
+                <p class="t-desc closing-note">Your presence will make our evening complete.<br>We can't wait to celebrate with you.</p>
+                <div class="hosts">
+                    <span>Warm regards</span>
+                    <strong class="serif">The Singh Family</strong>
+                    <small>Lucknow</small>
+                </div>
+                <a href="#" id="share-wa" class="btn btn-gold">&#128140; Share This Invitation</a>
+                <div class="hearts" aria-hidden="true"><i>&#10084;</i><i>&#10084;</i><i>&#10084;</i></div>
             </div>
             
             <!-- Spacer for background reveal at bottom -->
             <div style="height: 50px;"></div>
         </div>
     </div>
+
+    <div id="scroll-progress"></div>
+
+    <!-- Scroll Hint -->
+    <div id="scroll-hint" aria-label="Scroll down"><span>Swipe up to explore</span><div class="chev"></div></div>
 
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -531,6 +582,49 @@
         document.querySelectorAll('.animate-on-scroll').forEach((el) => {
             observer.observe(el);
         });
+
+        // WhatsApp share
+        document.getElementById('share-wa').addEventListener('click', function(e) {
+            e.preventDefault();
+            const msg = "You're warmly invited to the Engagement Ceremony of Stuti & Prateek on 12 December 2026 at Sapna Clarks Inn, Lucknow. Open the invitation: " + location.href;
+            window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+        });
+
+        // Scroll hints: pill + auto-nudge + progress bar
+        const hint = document.getElementById('scroll-hint');
+        const bar = document.getElementById('scroll-progress');
+        let opened = false, idleTimer = null, nudged = false;
+
+        function nearBottom() { return window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 300; }
+        function showHint() { if (opened && !nearBottom()) hint.classList.add('show'); }
+        function hideHint() { hint.classList.remove('show'); }
+        function armIdle() {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(showHint, 3500); // guest ruk gaya? hint dubara dikhao
+        }
+
+        tapBtn.addEventListener('click', () => {
+            opened = true;
+            setTimeout(showHint, 1500);
+            // Gentle auto-nudge: page thoda neeche sarak kar wapas aata hai (sirf ek baar)
+            setTimeout(() => {
+                if (!nudged && window.scrollY < 20) {
+                    nudged = true;
+                    window.scrollTo({ top: 110, behavior: 'smooth' });
+                    setTimeout(() => { if (window.scrollY < 140) window.scrollTo({ top: 0, behavior: 'smooth' }); }, 900);
+                }
+            }, 4500);
+            armIdle();
+        });
+
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+            if (window.scrollY > 40) { nudged = true; hideHint(); }
+            if (opened) armIdle();
+        }, { passive: true });
+
+        hint.addEventListener('click', () => { hideHint(); window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' }); });
     </script>
 </body>
 </html>
